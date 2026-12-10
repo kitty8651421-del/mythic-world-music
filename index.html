@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>神話神獸｜音樂世界</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #11152e, #302052, #101c36);
+  color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.player {
+  width: 85%;
+  max-width: 420px;
+  padding: 35px 25px;
+  border: 1px solid #a58be0;
+  border-radius: 24px;
+  background: rgba(255,255,255,0.08);
+  text-align: center;
+  box-shadow: 0 0 35px rgba(153,120,255,.2);
+}
+
+.disc {
+  font-size: 90px;
+  animation: rotate 8s linear infinite;
+  animation-play-state: paused;
+}
+
+.disc.playing {
+  animation-play-state: running;
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+h1 { color: #e3d2ff; }
+
+select, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+button {
+  background: #9270d5;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ae91ed;
+}
+
+audio {
+  width: 100%;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="player">
+  <div class="disc" id="disc">💿</div>
+
+  <h1>神話神獸音樂世界</h1>
+  <p id="status">歡迎來到音樂世界</p>
+
+  <select id="musicSelect">
+    <option value="track01.mp3">山海紀元</option>
+    <option value="track02.mp3">空靈之境</option>
+    <option value="track03.mp3">神話啟程</option>
+    <option value="track04.mp3">夢境神域</option>
+    <option value="track05.mp3">精靈森語</option>
+  </select>
+
+  <audio id="audio" controls loop preload="none"></audio>
+
+  <button id="playBtn">播放音樂</button>
+  <p>Mythical World Music</p>
+</div>
+
+<script>
+const audio = document.getElementById("audio");
+const select = document.getElementById("musicSelect");
+const disc = document.getElementById("disc");
+const status = document.getElementById("status");
+const playBtn = document.getElementById("playBtn");
+
+function changeMusic() {
+  audio.src = "music/" + select.value;
+  audio.load();
+  status.textContent =
+    "目前選擇：" + select.options[select.selectedIndex].text;
+  disc.classList.remove("playing");
+  playBtn.textContent = "播放音樂";
+}
+
+select.addEventListener("change", changeMusic);
+
+playBtn.addEventListener("click", async () => {
+  if (audio.paused) {
+    try {
+      if (!audio.src) changeMusic();
+      await audio.play();
+      disc.classList.add("playing");
+      playBtn.textContent = "暫停音樂";
+      status.textContent = "正在播放音樂";
+    } catch (error) {
+      status.textContent = "音樂尚未上傳或無法播放";
+    }
+  } else {
+    audio.pause();
+    disc.classList.remove("playing");
+    playBtn.textContent = "播放音樂";
+  }
+});
+
+audio.addEventListener("ended", () => {
+  disc.classList.remove("playing");
+  playBtn.textContent = "播放音樂";
+});
+
+changeMusic();
+</script>
+
+</body>
+</html>
